@@ -13,7 +13,7 @@ GRILLE = "rgba(227,236,245,0.08)"
 R_INT = 70.6
 
 if not data.neo4j_disponible():
-    st.error("Neo4j n'est pas joignable. Démarre ta base (Running) puis recharge la page.")
+    st.error("La base Neo4j en ligne ne répond pas. Une base gratuite se met en pause après quelques jours sans visite : réessaie dans une minute. Si le message persiste, contacte l'auteure du projet.")
     st.stop()
 
 with st.spinner("OR-Tools résout une soixantaine de programmes linéaires…"):

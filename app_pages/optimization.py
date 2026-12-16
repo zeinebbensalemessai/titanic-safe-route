@@ -28,7 +28,7 @@ header("Module 4 · Laboratoire d'optimisation", "Le solveur à la barre",
        "et explique sa route.")
 
 if not data.neo4j_disponible():
-    st.error("Neo4j n'est pas joignable. Démarre ta base (Running) puis recharge la page.")
+    st.error("La base Neo4j en ligne ne répond pas. Une base gratuite se met en pause après quelques jours sans visite : réessaie dans une minute. Si le message persiste, contacte l'auteure du projet.")
     st.stop()
 
 G = data.reseau_modele()

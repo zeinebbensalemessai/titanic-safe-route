@@ -15,7 +15,7 @@ header("Module 2 · Routes et météo", "Atlantique Nord, 10–14 avril 1912",
        "Ports, trajectoires, zones signalées et routes alternatives calculées par le solveur.")
 
 if not data.neo4j_disponible():
-    st.error("Neo4j n'est pas joignable. Démarre ta base (Running) puis recharge la page.")
+    st.error("La base Neo4j en ligne ne répond pas. Une base gratuite se met en pause après quelques jours sans visite : réessaie dans une minute. Si le message persiste, contacte l'auteure du projet.")
     st.stop()
 
 # ---------------------------------------------------------------- filtres
@@ -41,7 +41,7 @@ ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services/{}/MapServer/tile/{
 folium.TileLayer(ESRI.format("Canvas/World_Dark_Gray_Base"), attr="Esri, HERE, Garmin, © OpenStreetMap",
                  name="Fond sombre (nuit)").add_to(m)
 folium.TileLayer(ESRI.format("Ocean/World_Ocean_Base"), attr="Esri, GEBCO, NOAA",
-                 name="Carte océanique").add_to(m)
+                 name="Carte océanique", show=False).add_to(m)
 folium.TileLayer("OpenStreetMap", name="OpenStreetMap", show=False).add_to(m)
 
 if voir_reseau:
@@ -92,8 +92,9 @@ if "Iceberg heurté" in risques and jusqua == "23:40":
                   icon=folium.Icon(color="red", icon="remove")).add_to(m)
 
 for _, p in data.ports().iterrows():
-    folium.CircleMarker((p.lat, p.lon), radius=6, color="#FFFFFF", fill=True, fill_color="#0E8C93",
+    folium.CircleMarker((p.lat, p.lon), radius=6, color="#FFFFFF", fill=True, fill_color="#2EC4B6",
                         fill_opacity=1, tooltip=f"{p['nom']} ({p['role']})").add_to(m)
+
 folium.LayerControl(collapsed=True).add_to(m)
 st_folium(m, height=560, use_container_width=True, returned_objects=[])
 

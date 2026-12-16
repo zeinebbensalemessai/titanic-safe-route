@@ -15,7 +15,7 @@ NIVEAUX = {"faible": 0.75, "moyen": 1.0, "élevé": 1.5, "très élevé": 2.0}
 VITESSES = [18.0, 19.0, 20.0, 21.0, 22.0, 22.5, 23.0]
 
 if not data.neo4j_disponible():
-    st.error("Neo4j n'est pas joignable. Démarre ta base (Running) puis recharge la page.")
+    st.error("La base Neo4j en ligne ne répond pas. Une base gratuite se met en pause après quelques jours sans visite : réessaie dans une minute. Si le message persiste, contacte l'auteure du projet.")
     st.stop()
 
 AL = data.alertes()

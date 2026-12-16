@@ -63,7 +63,8 @@ def prepare() -> dict:
 
     port_nodes = [{"id": r.port_id, "nom": r.nom, "role": r.role, "lat": r.lat, "lon": r.lon,
                    "arrivee": r.arrivee, "depart": r.depart,
-                   "prov_coord": r.prov_coord, "prov_horaire": r.prov_horaire, "note": r.note}
+                   "prov_coord": r.prov_coord, "prov_horaire": r.prov_horaire, "note": r.note,
+                   "escale_mode": r.escale_mode, "escale_note": r.escale_note}
                   for r in ports.itertuples()]
 
     wp = route.set_index("point_id")

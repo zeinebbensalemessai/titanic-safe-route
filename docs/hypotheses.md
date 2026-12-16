@@ -19,3 +19,11 @@
 - Distances : milles marins (1 mille = 1 852 m). Vitesses : nœuds. Durées : heures.
 - Coordonnées : degrés décimaux, Nord positif, **Ouest négatif**.
 - Durée d'un arc : t = d / v.
+
+## Module 7 : la passerelle du 14 avril
+
+| Code | Hypothèse | Valeur | Justification | Statut |
+|---|---|---|---|---|
+| M13 | Position du Titanic réel au cours du 14 avril | remontée depuis la collision (23 h 40, position CQD) à 22 nœuds, sur Queenstown → corner → CQD | aucune position horaire fiable ; la vitesse de 22 nœuds est celle du modèle | Estimation (M) |
+| M14 | Normalisation T0, R0 au cours de la journée | fixée à la première décision (zones connues à 09:00) | α garde le même sens d'une décision à l'autre | Choix de modélisation |
+| M15 | Heures des messages | telles que rapportées par les enquêtes | la référence horaire (navire émetteur ou Titanic) reste incertaine | À vérifier |

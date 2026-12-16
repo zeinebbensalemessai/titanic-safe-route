@@ -7,7 +7,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from dashboard import data
-from dashboard.ui import LIGNE, NUIT, TEXTE, TEXTE_DOUX, badge, header, kpi, plotly_nuit
+from dashboard.ui import LIGNE, NUIT, TEXTE, TEXTE_DOUX, badge, fmt, header, kpi, plotly_nuit
 
 # Une couleur par type de nœud (les routes simulées ont leur propre teinte)
 COULEURS = {"Ship": "#E3ECF5", "Route": "#5DA9FF", "Route (simulée)": "#E0525A", "Leg": "#2EC4B6",
@@ -37,7 +37,7 @@ header("Module 3 · Graphe de connaissances", "Ce que sait le système",
        "et interrogés en Cypher.")
 
 if not data.neo4j_disponible():
-    st.error("Neo4j n'est pas joignable. Démarre ta base (Running) puis recharge la page.")
+    st.error("La base Neo4j en ligne ne répond pas. Une base gratuite se met en pause après quelques jours sans visite : réessaie dans une minute. Si le message persiste, contacte l'auteure du projet.")
     st.stop()
 
 # ---------------------------------------------------------------- chiffres
@@ -133,6 +133,27 @@ with col_rech:
             st.info("Aucun résultat.")
         else:
             st.dataframe(res, hide_index=True, width="stretch")
+
+st.divider()
+
+# ---------------------------------------------------------------- ports compatibles
+st.subheader("Ports compatibles avec le navire")
+st.caption("Requête Cypher : depuis le navire, on suit sa route, ses tronçons et les ports qu'ils relient, "
+           "puis on lit pour chaque port s'il peut accueillir à quai un paquebot de cette taille.")
+from src.cypher_queries import PORTS_COMPATIBLES  # noqa: E402
+pc = data.ports_compatibles()
+if pc.empty or pc["mode_escale"].isna().all():
+    st.info("Information d'escale absente de la base : relance `python -m src.build_graph`.")
+else:
+    s0 = pc.iloc[0]
+    st.markdown(f"Navire : **{fmt(s0.longueur_navire_m)} m** de long, **{fmt(s0.tirant_eau_m)} m** de tirant d'eau "
+                f"{badge('H')}. **{int(pc.accostage_a_quai.sum())} ports sur {len(pc)}** peuvent l'accueillir à quai ; "
+                "aux autres, il mouille en rade et les passagers arrivent par transbordeur.", unsafe_allow_html=True)
+    st.dataframe(pc[["port", "role", "mode_escale", "accostage_a_quai", "detail"]].rename(columns={
+        "port": "Port", "role": "Rôle", "mode_escale": "Escale", "accostage_a_quai": "À quai", "detail": "Détail (H)"}),
+        hide_index=True, width="stretch")
+    with st.expander("Voir la requête Cypher"):
+        st.code(PORTS_COMPATIBLES, language="cypher")
 
 st.divider()
 

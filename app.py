@@ -11,21 +11,15 @@ st.set_page_config(page_title="Titanic Safe Route", page_icon="⚓", layout="wid
 apply_style()
 
 
-def a_venir(titre: str, contenu: str):
-    """Page provisoire pour un module pas encore développé."""
-    def page():
-        st.title(titre)
-        st.info(f"Module en cours de développement (Phase 6). Contenu prévu : {contenu}")
-    return page
-
-
 pages = [
-    st.Page("app_pages/overview.py", title="Vue d'ensemble", icon="🧭", default=True),
-        st.Page("app_pages/routes.py", title="Routes et météo", icon="🗺️", url_path="routes"),
-        st.Page("app_pages/graph.py", title="Graphe Neo4j", icon="🕸️", url_path="graphe"),    
-        st.Page("app_pages/optimization.py", title="Optimisation", icon="⚙️", url_path="optimisation"),
-        st.Page("app_pages/simulation.py", title="Simulation", icon="🧪", url_path="simulation"),
-        st.Page("app_pages/validation.py", title="Validation", icon="📊", url_path="validation")
+    st.Page("app_pages/overview.py", title="Vue d'ensemble", icon=":material/explore:", default=True),
+    st.Page("app_pages/routes.py", title="Routes et météo", icon=":material/map:", url_path="routes"),
+    st.Page("app_pages/graph.py", title="Graphe Neo4j", icon=":material/hub:", url_path="graphe"),
+    st.Page("app_pages/optimization.py", title="Optimisation", icon=":material/tune:", url_path="optimisation"),
+    st.Page("app_pages/simulation.py", title="Simulation", icon=":material/science:", url_path="simulation"),
+    st.Page("app_pages/passerelle.py", title="Passerelle du 14 avril", icon=":material/sailing:",
+            url_path="passerelle"),
+    st.Page("app_pages/validation.py", title="Validation", icon=":material/analytics:", url_path="validation"),
 ]
 
 with st.sidebar:

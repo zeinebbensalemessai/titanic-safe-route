@@ -127,3 +127,16 @@ if __name__ == "__main__":
         print(f"  {k:<12} {v}")
     print("\n=== Règlements de 1912 ===");          print(reglements("1912")[["theme", "nom", "dans_modele"]].to_string(index=False))
     print("\n=== Recherche « mesaba » ===");        print(recherche("mesaba").to_string(index=False))
+
+
+PORTS_COMPATIBLES = """MATCH (s:Ship {id: 'TITANIC'})-[:FOLLOWS]->(:Route)-[:CONTAINS]->(:Leg)-[:CONNECTS]->(p:Port)
+WITH DISTINCT s, p
+RETURN p.nom AS port, p.role AS role, p.escale_mode AS mode_escale,
+       p.escale_mode = 'quai' AS accostage_a_quai, p.escale_note AS detail,
+       s.longueur AS longueur_navire_m, s.tirant_eau AS tirant_eau_m
+ORDER BY CASE role WHEN 'depart' THEN 0 WHEN 'escale' THEN 1 ELSE 2 END"""
+
+
+def ports_compatibles() -> pd.DataFrame:
+    """Ports de la route du navire et possibilité d'y accoster à quai, compte tenu de sa taille."""
+    return _df(PORTS_COMPATIBLES)

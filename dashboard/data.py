@@ -163,3 +163,20 @@ def performance() -> dict:
     G = reseau_modele()
     return {"comparaison": comparer(G, zones, load_poster_results()), "alpha": sensibilite_alpha(G),
             "rayon": sensibilite_rayon(G, zones), "charbon": sensibilite_charbon(G)}
+
+# ---------------------------------------------------------------- module 7 : la passerelle du 14 avril
+@st.cache_data(show_spinner=False)
+def passerelle(alpha: float, mesaba: bool) -> dict:
+    """Rejoue la journée : le PL est résolu à nouveau à chaque alerte, depuis la position du navire."""
+    from src.passerelle import rejouer
+    from src.whatif import zones_historiques
+    al = alertes()
+    zones = zones_historiques(al, list(al["navire"]))
+    for z, (_, a) in zip(zones, al.iterrows()):
+        z["heure"], z["contenu"] = a["heure"], a["contenu"]
+    return rejouer(reseau_modele(), zones, alpha, mesaba)
+
+
+@st.cache_data(ttl=600, show_spinner=False)
+def ports_compatibles() -> pd.DataFrame:
+    return cq.ports_compatibles()
