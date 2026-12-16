@@ -1,0 +1,10 @@
+id,nom,epoque,theme,resume,dans_modele,provenance,source
+REG_1912_GLACE,Pratique de navigation 1912 (glace),1912,glace,"Alertes radio ; aucune règle imposant de ralentir. L'enquête recommande ensuite de ralentir de nuit ou de dévier.",False,H,"[5] British Wreck Commissioner's Inquiry"
+REG_1912_COULOIRS,Couloirs saisonniers de l'Atlantique Nord,1912,route,"Routes convenues entre compagnies (non réglementaires) ; route sud en avril avec virage vers 42°N 47°W.",True,H,"[5]"
+REG_1912_RADIO,Radiotélégraphie 1912,1912,radio,"Opérateurs Marconi ; veille continue non obligatoire.",False,H,"[5]"
+REG_1894_CANOTS,Règle britannique de 1894 sur les canots,1912,canots,"16 canots exigés au-delà de 10 000 t ; le Titanic en avait 20 (1 178 places).",False,H,"[5]"
+REG_SOLAS_V_GLACE,SOLAS chap. V (glace),moderne,glace,"Obligation de signaler les glaces dangereuses ; International Ice Patrol depuis 1914.",False,I,"[8] OMI SOLAS"
+REG_COLREG_R6,COLREG 1972 règle 6,moderne,vitesse,"Vitesse de sécurité selon visibilité, vent, mer et courant.",False,I,"[8] OMI COLREG"
+REG_SMDSM,SMDSM,moderne,radio,"Veille radio permanente (système mondial de détresse).",False,I,"[8] OMI SOLAS"
+REG_SOLAS_III_21,SOLAS III/21,moderne,canots,"Canots et radeaux pour 125 % des personnes à bord (navires à passagers).",False,I,"[8] OMI SOLAS"
+REG_MARPOL_VI,MARPOL annexe VI,moderne,energie,"Soufre ≤ 0,5 % ; indicateurs EEXI et CII.",False,I,"[8] OMI MARPOL"

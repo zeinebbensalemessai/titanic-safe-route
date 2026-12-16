@@ -1,0 +1,18 @@
+parametre,valeur,unite,provenance,source,note
+longueur,269.1,m,H,"[9] Royal Museums Greenwich",
+largeur,28.2,m,H,"[9]",
+tirant_eau,10.5,m,H,"[9]",
+jauge_brute,46328,GRT,H,"[9]","Valeur approximative selon les sources"
+deplacement,52310,t,H,"[9]",
+puissance,46000,ch,H,"[9]","Valeur variable selon les sources"
+chaudieres,29,unité,H,"[9]",
+helices,3,unité,H,"[9]",
+vitesse_service,21,noeuds,H,"[9]",
+vitesse_max,23,noeuds,H,"[9]",
+capacite_soutes,6611,t,H,"[9]","Capacité, pas la quantité embarquée"
+charbon_embarque,5900,t,H,"[9] Encyclopedia Titanica","Ordre de grandeur, à vérifier"
+conso_charbon_min,620,t/jour,H,"[9]","Consommation totale, vitesse de référence non précisée"
+conso_charbon_max,825,t/jour,H,"[9]","Idem ; les sources divergent"
+canots,20,unité,H,"[5]",
+places_canots,1178,personnes,H,"[5]",
+vitesse_modele,22,noeuds,M,"Poster V2","Hypothèse de scénario (environ 22 nœuds le 14 avril)"

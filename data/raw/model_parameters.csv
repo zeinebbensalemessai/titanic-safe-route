@@ -1,0 +1,13 @@
+parametre,valeur,unite,provenance,statut,note
+sigma_S,60,milles marins,M,connu (poster),"Échelle du seuil dur"
+sigma_R,100,milles marins,M,connu (poster),"Échelle de la pénalité souple (incertitude de dérive)"
+tau,0.5,sans unité,M,connu (poster),"Seuil de l'indice de risque pour A_safe"
+vitesse,22,noeuds,M,connu (poster),"Fixée par scénario"
+pas_grille,0.5,degrés,M,connu (poster),
+nb_meridiens,9,unité,M,partiel,"Nombre connu ; longitudes exactes des 9 méridiens NON données -> à reconstruire"
+nb_noeuds,135,unité,M,connu (poster),"Sert de test : le réseau reconstruit doit en avoir 135"
+nb_arcs,1191,unité,M,partiel,"Sert de test ; la règle de création des arcs n'est PAS donnée -> à reconstruire"
+couloir,47°W au sud de 42°N,—,H,connu (poster),"Contrainte de route saisonnière"
+geometrie_zones,—,—,M,manquant,"Distance delta_w(p) à une zone : forme exacte (point, segment, boîte) à fixer"
+a_priori_grands_bancs,—,—,M,manquant,"Forme et intensité NON données sur le poster -> à reconstruire et documenter"
+normalisation_T0_R0,route A,—,M,connu (poster),"T0 et R0 = valeurs de la route prévue de 1912"

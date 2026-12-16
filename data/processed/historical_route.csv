@@ -1,0 +1,6 @@
+point_id,ordre,nom,lat_dms,lon_dms,trace,provenance,source,note,lat,lon
+P0,0,Queenstown,51°51'N,8°18'W,prevue+reelle,M,ports.csv,Même point que le port QUE,51.85,-8.3
+P1,1,Corner (virage),42°00'N,47°00'W,prevue+reelle,H,[5] enquêtes 1912,Point de virage de la route sud saisonnière,42.0,-47.0
+P2,2,Collision (position CQD),41°46'N,50°14'W,reelle,H,[5] enquêtes 1912,"Position du message de détresse, utilisée par les enquêtes",41.766666666666666,-50.233333333333334
+P3,2,Épave (découverte 1985),41°43'57''N,49°56'49''W,reference,I,Découverte de l'épave (1985),Sert seulement à mesurer l'écart avec la position CQD,41.7325,-49.94694444444444
+P4,3,New York,40°42'N,74°01'W,prevue,M,ports.csv,Destination prévue ; tracé exact après le corner non documenté ici (à reconstruire),40.7,-74.01666666666667

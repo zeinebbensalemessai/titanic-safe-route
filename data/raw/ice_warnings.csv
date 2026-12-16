@@ -1,0 +1,6 @@
+warning_id,navire,heure,geometrie,lat1_dms,lon1_dms,lat2_dms,lon2_dms,contenu_resume,type_info,provenance,source,note
+W1,Caronia,09:00,segment,42°00'N,49°00'W,42°00'N,51°00'W,"icebergs, growlers et glace en champ",alerte_radio,H,"[5] British Wreck Commissioner's Inquiry ; US Senate Inquiry","Latitude 42°N entre 49° et 51°W : un segment, pas un point. Référence horaire à vérifier."
+W2,Baltic (relais Athinai),13:42,point,41°51'N,49°52'W,,,"icebergs et glace en champ signalés par l'Athinai",alerte_radio,H,"[5]","Position rapportée par un autre navire (relais) : observation indirecte."
+W3,Amerika,13:45,point,41°27'N,50°08'W,,,"deux grands icebergs",alerte_radio,H,"[5]","Message destiné à l'Office hydrographique et relayé : remise à la passerelle à vérifier."
+W4,Californian,19:30,point,42°03'N,49°09'W,,,"trois grands icebergs",alerte_radio,H,"[5]","Message adressé à un autre navire et capté par le Titanic. Remise à la passerelle à vérifier."
+W5,Mesaba,21:40,boite,41°25'N,49°00'W,42°00'N,50°30'W,"glace en banquise, nombreux grands icebergs, glace en champ",alerte_radio,H,"[5]","Zone (boîte) entre 41°25'-42°N et 49°-50°30'W. Selon les enquêtes, non transmis à la passerelle."
